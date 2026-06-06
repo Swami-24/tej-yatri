@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tej Yatri - Premium Travel & Taxi Booking Service</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Tej Yatri - Premium Taxi & Travel Booking Service. Local trips, outstation, airport pickup, and customized religious tours like Ujjain, Omkareshwar, Dwarka, Somnath. Ready to travel? Book via WhatsApp instantly.">
+    <meta name="keywords" content="Tej Yatri, TejYatri, taxi service, premium car rental, travel booking, outstation taxi, airport pickup, religious tour, Ujjain, Dwarka, Somnath, Khatu Shyam">
+    <meta name="author" content="Tej Yatri Solutions">
+    
+    <!-- Open Graph for Social Media -->
+    <meta property="og:title" content="Tej Yatri - Premium Travel & Taxi Service">
+    <meta property="og:description" content="Experience luxury travel at affordable rates. Local, outstation, and religious travel made seamless.">
+    <meta property="og:type" content="website">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Luxury Spinner Loading Screen -->
+    <div class="loader-wrapper" id="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Background Glow Elements & Particles -->
+    <div class="bg-glow-container">
+        <div class="bg-radial-glow"></div>
+        <div class="bg-radial-glow-2"></div>
+        <canvas id="particle-canvas"></canvas>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                🚖 <span>TEJ YATRI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#vehicles">Vehicles</a></li>
+                <li><a href="#route-planner">Route Planner</a></li>
+                <li><a href="#religious">Sacred Tours</a></li>
+            </ul>
+            <button class="nav-btn" onclick="scrollToSection('route-planner')">Book Ride</button>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <ul>
+            <li><a href="#services" onclick="closeMobileMenu()">Services</a></li>
+            <li><a href="#vehicles" onclick="closeMobileMenu()">Vehicles</a></li>
+            <li><a href="#route-planner" onclick="closeMobileMenu()">Route Planner</a></li>
+            <li><a href="#religious" onclick="closeMobileMenu()">Sacred Tours</a></li>
+        </ul>
+        <button class="nav-btn" style="width: 100%;" onclick="closeMobileMenu(); scrollToSection('route-planner')">Book Ride</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-title-container">
+                <h1 class="hero-title">TEJ YATRI</h1>
+            </div>
+            <p class="hero-tagline">“Safar jo Roshan Kare…”</p>
+            <div class="hero-ctas">
+                <a href="https://wa.me/919373426766?text=Hello%20Tej%20Yatri%2C%20I'm%20interested%20in%20booking%20a%20cab." target="_blank" class="btn-premium gold">
+                    <!-- WhatsApp SVG Icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.338 4.966L2 22l5.222-1.37a9.952 9.952 0 0 0 4.787 1.22c5.507 0 9.99-4.479 9.99-9.986 0-2.67-1.037-5.178-2.923-7.065C17.19 3.012 14.685 2 12.012 2zm0 1.666c2.227 0 4.322.868 5.9 2.446a8.318 8.318 0 0 1 2.443 5.89c-.002 4.578-3.725 8.3-8.31 8.3-1.554 0-3.053-.435-4.35-1.258l-.312-.185-3.238.85.864-3.15-.203-.324a8.29 8.29 0 0 1-1.27-4.233c.002-4.577 3.728-8.3 8.315-8.3zm4.832 10.99c-.265-.133-1.57-.775-1.812-.863-.243-.088-.42-.132-.596.133-.176.265-.683.862-.838 1.04-.155.176-.31.198-.575.066a7.24 7.24 0 0 1-2.133-1.316 7.994 7.994 0 0 1-1.476-1.838c-.155-.265-.017-.408.116-.54.12-.12.265-.31.398-.464.133-.155.177-.265.265-.442.088-.177.044-.33-.022-.464-.066-.133-.596-1.436-.816-1.966-.215-.518-.432-.448-.597-.456-.154-.008-.33-.01-.508-.01a.98.98 0 0 0-.707.33c-.243.266-.928.907-.928 2.21 0 1.303.95 2.564 1.082 2.74 1.15 1.523 2.56 2.378 4.237 3.03.693.27 1.297.433 1.748.577.69.219 1.32.19 1.817.115.553-.083 1.57-.64 1.79-1.26.22-.617.22-1.147.155-1.258-.066-.11-.243-.176-.508-.31z"/>
+                    </svg>
+                    WhatsApp Booking
+                </a>
+                <a href="tel:9373426766" class="btn-premium glass">
+                    <!-- Phone SVG Icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    Call Now
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-indicator-mouse">
+                <div class="scroll-indicator-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="reveal">
+        <div class="section-header">
+            <span class="section-subtitle">Excellence in Motion</span>
+            <h2 class="section-title">Our Premium Services</h2>
+        </div>
+        <div class="services-grid">
+            <!-- Local Trip (Ahmedabad) -->
+            <div class="glass-card service-card" onclick="bookService('Local Trip (Ahmedabad)')" style="cursor: pointer;">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                    <h3 class="service-title">Local Trip</h3>
+                    <p class="service-subtitle" style="font-size: 13px; color: var(--gold-primary); font-weight: 600; margin-top: -3px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">Ahmedabad</p>
+                    <p class="service-desc">Premium local hourly & point-to-point travel in Ahmedabad. Safe and reliable rides with top professional drivers.</p>
+                </div>
+            </div>
+            <!-- Airport Pickup (Ahmedabad) -->
+            <div class="glass-card service-card" onclick="bookService('Airport Pickup (Ahmedabad)')" style="cursor: pointer;">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17h10"/></svg>
+                </div>
+                <div>
+                    <h3 class="service-title">Airport Pickup</h3>
+                    <p class="service-subtitle" style="font-size: 13px; color: var(--gold-primary); font-weight: 600; margin-top: -3px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">Ahmedabad Airport</p>
+                    <p class="service-desc">Punctual arrival pickups at Sardar Vallabhbhai Patel Airport. Chauffeur tracks your flight schedules dynamically.</p>
+                </div>
+            </div>
+            <!-- Airport Drop (Ahmedabad) -->
+            <div class="glass-card service-card" onclick="bookService('Airport Drop (Ahmedabad)')" style="cursor: pointer;">
+                <div class="service-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 20.2 12 15.5 6.2 20.2l-1-1 4.3-7.2L5 8h4l2.5 4L14 8h4l-4.5 4 4.3 7.2-1 1z"/></svg>
+                </div>
+                <div>
+                    <h3 class="service-title">Airport Drop</h3>
+                    <p class="service-subtitle" style="font-size: 13px; color: var(--gold-primary); font-weight: 600; margin-top: -3px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em;">Ahmedabad Airport</p>
+                    <p class="service-desc">Relaxed, timely airport drops from anywhere in Ahmedabad. Zero stress booking to get you to your flight on time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicle Selection Section -->
+    <section id="vehicles" class="reveal">
+        <div class="section-header">
+            <span class="section-subtitle">Luxury Fleet</span>
+            <h2 class="section-title">Select Your Vehicle</h2>
+        </div>
+        <div class="vehicle-grid">
+            <!-- Swift Dzire (Highlighted Premium) -->
+            <div class="glass-card vehicle-card premium-pick">
+                <div>
+                    <div class="vehicle-img-wrapper">
+                        <img src="assets/dzire.png" alt="Swift Dzire" class="vehicle-img">
+                    </div>
+                    <h3 class="vehicle-name">Swift Dzire</h3>
+                    <p class="vehicle-capacity">👤 4 Passengers | 💼 2 Bags</p>
+                </div>
+                <div>
+                    <div class="vehicle-pricing">₹14 <span>/ km</span></div>
+                    <button class="btn-premium gold" style="width:100%; justify-content:center;" onclick="bookVehicle('Swift Dzire')">Select Premium</button>
+                </div>
+            </div>
+
+            <!-- Dzire Tour -->
+            <div class="glass-card vehicle-card">
+                <div>
+                    <div class="vehicle-img-wrapper">
+                        <!-- Reusing the silver sedan render for Dzire Tour -->
+                        <img src="assets/dzire.png" alt="Dzire Tour" class="vehicle-img" style="filter: grayscale(0.3) drop-shadow(0 10px 15px rgba(0,0,0,0.6));">
+                    </div>
+                    <h3 class="vehicle-name">Dzire Tour</h3>
+                    <p class="vehicle-capacity">👤 4 Passengers | 💼 2 Bags</p>
+                </div>
+                <div>
+                    <div class="vehicle-pricing">₹12 <span>/ km</span></div>
+                    <button class="btn-premium glass" style="width:100%; justify-content:center;" onclick="bookVehicle('Dzire Tour')">Select Car</button>
+                </div>
+            </div>
+
+            <!-- SUV -->
+            <div class="glass-card vehicle-card">
+                <div>
+                    <div class="vehicle-img-wrapper">
+                        <img src="assets/suv.png" alt="Premium SUV" class="vehicle-img">
+                    </div>
+                    <h3 class="vehicle-name">Premium SUV</h3>
+                    <p class="vehicle-capacity">👤 6–8 Passengers | 💼 4 Bags</p>
+                </div>
+                <div>
+                    <div class="vehicle-pricing">₹18 <span>/ km</span></div>
+                    <button class="btn-premium glass" style="width:100%; justify-content:center;" onclick="bookVehicle('SUV (6-8 Seater)')">Select SUV</button>
+                </div>
+            </div>
+
+            <!-- Tempo Traveller -->
+            <div class="glass-card vehicle-card">
+                <div>
+                    <div class="vehicle-img-wrapper">
+                        <img src="assets/traveller.png" alt="Tempo Traveller" class="vehicle-img">
+                    </div>
+                    <h3 class="vehicle-name">Tempo Traveller</h3>
+                    <p class="vehicle-capacity">👤 9–21 Passengers | 💼 10 Bags</p>
+                </div>
+                <div>
+                    <div class="vehicle-pricing">₹26 <span>/ km</span></div>
+                    <button class="btn-premium glass" style="width:100%; justify-content:center;" onclick="bookVehicle('Tempo Traveller (9-21 Seater)')">Select Coach</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Route Planner & Fare Estimator Section -->
+    <section id="route-planner" class="reveal">
+        <div class="section-header">
+            <span class="section-subtitle">Premium Mobility</span>
+            <h2 class="section-title">📍 Smart Route Finder (Ahmedabad)</h2>
+        </div>
+        <div class="planner-container">
+            <!-- Planner Form -->
+            <div class="glass-card planner-form-card">
+                <!-- Pickup Input -->
+                <div class="autocomplete-wrapper">
+                    <div class="floating-group" style="margin-bottom: 20px;">
+                        <input type="text" id="pickup" class="floating-input" placeholder=" " value="Chandkheda, Ahmedabad" autocomplete="off">
+                        <label for="pickup" class="floating-label">Pickup Location (Ahmedabad)</label>
+                    </div>
+                    <div class="autocomplete-suggestions" id="pickup-suggestions"></div>
+                </div>
+
+                <!-- Drop Input -->
+                <div class="autocomplete-wrapper">
+                    <div class="floating-group" style="margin-bottom: 20px;">
+                        <input type="text" id="drop" class="floating-input" placeholder=" " value="SVPI Airport, Ahmedabad" autocomplete="off">
+                        <label for="drop" class="floating-label">Drop Location (Ahmedabad)</label>
+                    </div>
+                    <div class="autocomplete-suggestions" id="drop-suggestions"></div>
+                </div>
+
+                <!-- Vehicle Selection -->
+                <div class="floating-group" style="margin-bottom: 20px;">
+                    <select id="vehicle-select" class="floating-input" style="padding-left: 16px; cursor: pointer;">
+                        <option value="dzire_premium" selected>Swift Dzire (Premium) - ₹14/km</option>
+                        <option value="dzire_tour">Dzire Tour (Economy) - ₹12/km</option>
+                        <option value="suv">Premium SUV - ₹18/km</option>
+                        <option value="traveller">Tempo Traveller - ₹26/km</option>
+                    </select>
+                    <label for="vehicle-select" class="floating-label">Fleet Choice</label>
+                </div>
+
+                <div class="input-group" style="display: none;">
+                    <label for="distance-slider">Approximate Distance: <span id="distance-val" style="color: var(--gold-primary); font-weight: 700;">15</span> km</label>
+                    <input type="range" id="distance-slider" min="3" max="1500" step="1" value="15" style="accent-color: var(--gold-primary); cursor: pointer; margin-top: 5px;">
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 10px; flex-wrap: wrap;">
+                    <button class="btn-premium gold btn-glow-gold" onclick="findAhmedabadRoute()" style="flex: 1; min-width: 200px; justify-content: center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                        Find Route
+                    </button>
+                </div>
+            </div>
+
+            <!-- Estimator Display -->
+            <div class="glass-card fare-display-card" id="fare-display">
+                <div class="fare-title">Estimated Booking Fare</div>
+                <div class="fare-amount">₹<span id="estimated-total">360</span>*</div>
+                
+                <!-- Travel Info Card Widgets -->
+                <div class="info-details-grid">
+                    <div class="info-item">
+                        <div class="info-label">Distance</div>
+                        <div class="info-value"><span id="smart-distance">15</span> km</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Est. Time</div>
+                        <div class="info-value"><span id="smart-time">35</span> mins</div>
+                    </div>
+                </div>
+
+                <div class="fare-breakdown" style="margin-top: 15px; padding-top: 15px;">
+                    <div class="fare-row">
+                        <span>Base Fare Included</span>
+                        <strong id="fare-base">₹150</strong>
+                    </div>
+                    <div class="fare-row">
+                        <span>Rate / KM Charge</span>
+                        <strong id="fare-rate">₹14/km</strong>
+                    </div>
+                    <div class="fare-row" style="display: none;">
+                        <span>Estimated Distance</span>
+                        <strong id="fare-dist">15 km</strong>
+                    </div>
+                    <div class="fare-row" style="color: var(--text-muted); font-size: 11px; margin-top: 10px;">
+                        <span>*Excludes toll taxes, parking, state border fees, and driver allowances.</span>
+                    </div>
+
+                    <!-- WhatsApp Booking Button -->
+                    <button class="btn-premium gold" onclick="bookSmartRouteWhatsApp()" style="width: 100%; justify-content: center; margin-top: 20px; box-shadow: 0 0 15px rgba(37, 211, 102, 0.4); background: #25d366; border: none; color: white;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.338 4.966L2 22l5.222-1.37a9.952 9.952 0 0 0 4.787 1.22c5.507 0 9.99-4.479 9.99-9.986 0-2.67-1.037-5.178-2.923-7.065C17.19 3.012 14.685 2 12.012 2zm0 1.666c2.227 0 4.322.868 5.9 2.446a8.318 8.318 0 0 1 2.443 5.89c-.002 4.578-3.725 8.3-8.31 8.3-1.554 0-3.053-.435-4.35-1.258l-.312-.185-3.238.85.864-3.15-.203-.324a8.29 8.29 0 0 1-1.27-4.233c.002-4.577 3.728-8.3 8.315-8.3zm4.832 10.99c-.265-.133-1.57-.775-1.812-.863-.243-.088-.42-.132-.596.133-.176.265-.683.862-.838 1.04-.155.176-.31.198-.575.066a7.24 7.24 0 0 1-2.133-1.316 7.994 7.994 0 0 1-1.476-1.838c-.155-.265-.017-.408.116-.54.12-.12.265-.31.398-.464.133-.155.177-.265.265-.442.088-.177.044-.33-.022-.464-.066-.133-.596-1.436-.816-1.966-.215-.518-.432-.448-.597-.456-.154-.008-.33-.01-.508-.01a.98.98 0 0 0-.707.33c-.243.266-.928.907-.928 2.21 0 1.303.95 2.564 1.082 2.74 1.15 1.523 2.56 2.378 4.237 3.03.693.27 1.297.433 1.748.577.69.219 1.32.19 1.817.115.553-.083 1.57-.64 1.79-1.26.22-.617.22-1.147.155-1.258-.066-.11-.243-.176-.508-.31z"/>
+                        </svg>
+                        Book this route on WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Religious Travel Section -->
+    <section id="religious" class="reveal">
+        <div class="section-header">
+            <span class="section-subtitle">Sacred Yatras</span>
+            <h2 class="section-title">Popular Religious Tours</h2>
+        </div>
+        <div class="religious-slider">
+            <!-- Ujjain -->
+            <div class="glass-card religious-card">
+                <div>
+                    <span class="religious-icon">🛕</span>
+                    <h3 class="religious-name">Ujjain</h3>
+                    <div class="religious-status">Mahakaleshwar Jyotirlinga</div>
+                </div>
+                <button class="btn-premium gold" style="width: 100%; justify-content: center; padding: 10px 20px; font-size: 13px;" onclick="bookReligiousTrip('Ujjain')">Book Tour</button>
+            </div>
+
+            <!-- Omkareshwar -->
+            <div class="glass-card religious-card">
+                <div>
+                    <span class="religious-icon">🕉</span>
+                    <h3 class="religious-name">Omkareshwar</h3>
+                    <div class="religious-status">Narmada Jyotirlinga</div>
+                </div>
+                <button class="btn-premium gold" style="width: 100%; justify-content: center; padding: 10px 20px; font-size: 13px;" onclick="bookReligiousTrip('Omkareshwar')">Book Tour</button>
+            </div>
+
+            <!-- Dwarka -->
+            <div class="glass-card religious-card">
+                <div>
+                    <span class="religious-icon">🛕</span>
+                    <h3 class="religious-name">Dwarka</h3>
+                    <div class="religious-status">Dwarkadhish Temple</div>
+                </div>
+                <button class="btn-premium gold" style="width: 100%; justify-content: center; padding: 10px 20px; font-size: 13px;" onclick="bookReligiousTrip('Dwarka')">Book Tour</button>
+            </div>
+
+            <!-- Somnath -->
+            <div class="glass-card religious-card">
+                <div>
+                    <span class="religious-icon">🌊</span>
+                    <h3 class="religious-name">Somnath</h3>
+                    <div class="religious-status">Coastal Jyotirlinga</div>
+                </div>
+                <button class="btn-premium gold" style="width: 100%; justify-content: center; padding: 10px 20px; font-size: 13px;" onclick="bookReligiousTrip('Somnath')">Book Tour</button>
+            </div>
+
+            <!-- Khatu Shyam -->
+            <div class="glass-card religious-card">
+                <div>
+                    <span class="religious-icon">🙏</span>
+                    <h3 class="religious-name">Khatu Shyam</h3>
+                    <div class="religious-status">Rajasthan Sacred Temple</div>
+                </div>
+                <button class="btn-premium gold" style="width: 100%; justify-content: center; padding: 10px 20px; font-size: 13px;" onclick="bookReligiousTrip('Khatu Shyam')">Book Tour</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo" style="margin-top: 0;">🚖 <span>TEJ YATRI</span></a>
+                <p class="footer-desc">Providing premium dark-luxury cab and traveler bookings. Safar Jo Roshan Kare... Dedicated to reliability, safety, and a world-class passenger experience.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-links-title">Booking Links</div>
+                <ul>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#vehicles">Elite Fleet</a></li>
+                    <li><a href="#route-planner">Route & Fares</a></li>
+                    <li><a href="#religious">Religious Packages</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <div class="footer-links-title">Connect with Us</div>
+                <ul>
+                    <li><a href="tel:9373426766">📞 Call: +91 93734 26766</a></li>
+                    <li><a href="https://wa.me/919373426766" target="_blank">💬 WhatsApp Direct</a></li>
+                    <li><p style="font-size: 14px; color: var(--text-secondary);">📍 Ahmedabad, Gujarat, India</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tej Yatri Solutions. All rights reserved. Premium ride experiences.
+        </div>
+    </footer>
+
+    <!-- Desktop Sticky Floating Action Buttons -->
+    <div class="sticky-actions">
+        <a href="https://wa.me/919373426766?text=Hello%20Tej%20Yatri%2C%20I%20want%20to%20book%20a%20cab." target="_blank" class="floating-btn whatsapp" aria-label="Book on WhatsApp">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.338 4.966L2 22l5.222-1.37a9.952 9.952 0 0 0 4.787 1.22c5.507 0 9.99-4.479 9.99-9.986 0-2.67-1.037-5.178-2.923-7.065C17.19 3.012 14.685 2 12.012 2zm0 1.666c2.227 0 4.322.868 5.9 2.446a8.318 8.318 0 0 1 2.443 5.89c-.002 4.578-3.725 8.3-8.31 8.3-1.554 0-3.053-.435-4.35-1.258l-.312-.185-3.238.85.864-3.15-.203-.324a8.29 8.29 0 0 1-1.27-4.233c.002-4.577 3.728-8.3 8.315-8.3zm4.832 10.99c-.265-.133-1.57-.775-1.812-.863-.243-.088-.42-.132-.596.133-.176.265-.683.862-.838 1.04-.155.176-.31.198-.575.066a7.24 7.24 0 0 1-2.133-1.316 7.994 7.994 0 0 1-1.476-1.838c-.155-.265-.017-.408.116-.54.12-.12.265-.31.398-.464.133-.155.177-.265.265-.442.088-.177.044-.33-.022-.464-.066-.133-.596-1.436-.816-1.966-.215-.518-.432-.448-.597-.456-.154-.008-.33-.01-.508-.01a.98.98 0 0 0-.707.33c-.243.266-.928.907-.928 2.21 0 1.303.95 2.564 1.082 2.74 1.15 1.523 2.56 2.378 4.237 3.03.693.27 1.297.433 1.748.577.69.219 1.32.19 1.817.115.553-.083 1.57-.64 1.79-1.26.22-.617.22-1.147.155-1.258-.066-.11-.243-.176-.508-.31z"/>
+            </svg>
+        </a>
+        <a href="tel:9373426766" class="floating-btn phone" aria-label="Call Now">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Mobile Sticky Bottom Action Bar -->
+    <div class="mobile-bottom-bar">
+        <div class="mobile-bottom-bar-grid">
+            <a href="tel:9373426766" class="mobile-bottom-bar-btn phone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Call Now
+            </a>
+            <a href="https://wa.me/919373426766?text=Hello%20Tej%20Yatri%2C%20I%20want%20to%20book%20a%20cab." target="_blank" class="mobile-bottom-bar-btn whatsapp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.338 4.966L2 22l5.222-1.37a9.952 9.952 0 0 0 4.787 1.22c5.507 0 9.99-4.479 9.99-9.986 0-2.67-1.037-5.178-2.923-7.065C17.19 3.012 14.685 2 12.012 2zm0 1.666c2.227 0 4.322.868 5.9 2.446a8.318 8.318 0 0 1 2.443 5.89c-.002 4.578-3.725 8.3-8.31 8.3-1.554 0-3.053-.435-4.35-1.258l-.312-.185-3.238.85.864-3.15-.203-.324a8.29 8.29 0 0 1-1.27-4.233c.002-4.577 3.728-8.3 8.315-8.3zm4.832 10.99c-.265-.133-1.57-.775-1.812-.863-.243-.088-.42-.132-.596.133-.176.265-.683.862-.838 1.04-.155.176-.31.198-.575.066a7.24 7.24 0 0 1-2.133-1.316 7.994 7.994 0 0 1-1.476-1.838c-.155-.265-.017-.408.116-.54.12-.12.265-.31.398-.464.133-.155.177-.265.265-.442.088-.177.044-.33-.022-.464-.066-.133-.596-1.436-.816-1.966-.215-.518-.432-.448-.597-.456-.154-.008-.33-.01-.508-.01a.98.98 0 0 0-.707.33c-.243.266-.928.907-.928 2.21 0 1.303.95 2.564 1.082 2.74 1.15 1.523 2.56 2.378 4.237 3.03.693.27 1.297.433 1.748.577.69.219 1.32.19 1.817.115.553-.083 1.57-.64 1.79-1.26.22-.617.22-1.147.155-1.258-.066-.11-.243-.176-.508-.31z"/>
+                </svg>
+                Book WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Loader Screen Fading Out
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader-wrapper');
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+            }, 300); // Luxury short delay
+        });
+
+        // 2. Interactive Canvas Particles Background
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height + canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.8 + 0.2);
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < -10) {
+                    this.y = canvas.height + 10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(229, 169, 60, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            const particleCount = Math.min(Math.floor(window.innerWidth / 15), 100);
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+        window.addEventListener('resize', initParticles);
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // 3. Navigation Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 4. Mobile Menu Navigation Control
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mobileDrawer.classList.toggle('active');
+        });
+
+        function closeMobileMenu() {
+            menuToggle.classList.remove('active');
+            mobileDrawer.classList.remove('active');
+        }
+
+        function scrollToSection(id) {
+            const section = document.getElementById(id);
+            if (section) {
+                const headerOffset = 80;
+                const elementPosition = section.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        // 5. Scroll Reveal Animation using Intersection Observer
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Trigger once
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // 6. Fare Estimator Rates & Live Calculation
+        const fleetRates = {
+            dzire_premium: { name: "Swift Dzire (Premium)", rate: 14, base: 150 },
+            dzire_tour: { name: "Dzire Tour (Economy)", rate: 12, base: 150 },
+            suv: { name: "Premium SUV", rate: 18, base: 250 },
+            traveller: { name: "Tempo Traveller", rate: 26, base: 500 }
+        };
+
+        const distanceSlider = document.getElementById('distance-slider');
+        const distanceVal = document.getElementById('distance-val');
+        const vehicleSelect = document.getElementById('vehicle-select');
+        
+        const estTotal = document.getElementById('estimated-total');
+        const estBase = document.getElementById('fare-base');
+        const estRate = document.getElementById('fare-rate');
+        const estDist = document.getElementById('fare-dist');
+
+        function animateNumberCount(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    element.innerHTML = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        let currentEstimatedFare = 360; // default (15km * 14 + 150)
+
+        // Coordinates for Ahmedabad locations (for realistic distance calculation)
+        const ahmedabadCoordinates = {
+            'Chandkheda': { x: 5, y: 15 },
+            'SG Highway': { x: 2, y: 10 },
+            'Navrangpura': { x: 6, y: 7 },
+            'Bopal': { x: 0, y: 5 },
+            'Maninagar': { x: 12, y: 2 },
+            'SVPI Airport': { x: 10, y: 12 },
+            'Gandhinagar': { x: 8, y: 22 },
+            'Vastrapur': { x: 4, y: 8 },
+            'Satellite': { x: 3, y: 7 },
+            'Gota': { x: 3, y: 14 }
+        };
+
+        const suggestedLocations = [
+            'Chandkheda, Ahmedabad',
+            'SG Highway, Ahmedabad',
+            'Navrangpura, Ahmedabad',
+            'Bopal, Ahmedabad',
+            'Maninagar, Ahmedabad',
+            'SVPI Airport, Ahmedabad',
+            'Gandhinagar, Gujarat',
+            'Vastrapur, Ahmedabad',
+            'Satellite, Ahmedabad',
+            'Gota, Ahmedabad'
+        ];
+
+        function calculateFare(animate = true) {
+            const distance = parseInt(distanceSlider.value);
+            const fleetKey = vehicleSelect.value;
+            const fleet = fleetRates[fleetKey];
+
+            if (distanceVal) distanceVal.textContent = distance;
+            
+            const totalFare = (distance * fleet.rate) + fleet.base;
+
+            estBase.textContent = `₹${fleet.base}`;
+            estRate.textContent = `₹${fleet.rate}/km`;
+            if (estDist) estDist.textContent = `${distance} km`;
+
+            // Update Smart widgets
+            const smartDist = document.getElementById('smart-distance');
+            const smartTime = document.getElementById('smart-time');
+            if (smartDist) smartDist.textContent = distance;
+            if (smartTime) {
+                // Time computation: approx 2 min per km + 6 mins overhead
+                smartTime.textContent = Math.round(distance * 2.2 + 6);
+            }
+
+            if (animate) {
+                animateNumberCount(estTotal, currentEstimatedFare, totalFare, 350);
+            } else {
+                estTotal.textContent = totalFare;
+            }
+            currentEstimatedFare = totalFare;
+        }
+
+        distanceSlider.addEventListener('input', () => calculateFare(true));
+        vehicleSelect.addEventListener('change', () => calculateFare(true));
+
+        // Autocomplete functionality
+        function setupAutocomplete(inputId, suggestionsId) {
+            const input = document.getElementById(inputId);
+            const suggestionsContainer = document.getElementById(suggestionsId);
+
+            input.addEventListener('focus', () => {
+                showSuggestions(input.value);
+            });
+
+            input.addEventListener('input', () => {
+                showSuggestions(input.value);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (e.target !== input && !suggestionsContainer.contains(e.target)) {
+                    suggestionsContainer.style.display = 'none';
+                }
+            });
+
+            function showSuggestions(val) {
+                const query = val.toLowerCase().trim();
+                suggestionsContainer.innerHTML = '';
+                
+                const matches = suggestedLocations.filter(loc => 
+                    loc.toLowerCase().includes(query)
+                );
+
+                if (matches.length === 0) {
+                    suggestionsContainer.style.display = 'none';
+                    return;
+                }
+
+                suggestionsContainer.style.display = 'block';
+                matches.forEach(match => {
+                    const item = document.createElement('div');
+                    item.className = 'suggestion-item';
+                    item.innerHTML = `<span class="suggestion-item-icon">📍</span> ${match}`;
+                    item.addEventListener('click', () => {
+                        input.value = match;
+                        suggestionsContainer.style.display = 'none';
+                        
+                        input.dispatchEvent(new Event('change'));
+                        calculateSmartDistance();
+                    });
+                    suggestionsContainer.appendChild(item);
+                });
+            }
+        }
+
+        setupAutocomplete('pickup', 'pickup-suggestions');
+        setupAutocomplete('drop', 'drop-suggestions');
+
+        // Smart distance calculation
+        function calculateSmartDistance() {
+            const pickupVal = document.getElementById('pickup').value.split(',')[0].trim();
+            const dropVal = document.getElementById('drop').value.split(',')[0].trim();
+
+            let distance = 15; // default fallback
+
+            const pCoords = ahmedabadCoordinates[pickupVal];
+            const dCoords = ahmedabadCoordinates[dropVal];
+
+            if (pCoords && dCoords) {
+                const rawDist = Math.sqrt(Math.pow(pCoords.x - dCoords.x, 2) + Math.pow(pCoords.y - dCoords.y, 2));
+                distance = Math.max(3, Math.round(rawDist * 1.35 + 2));
+            } else if (pickupVal === dropVal) {
+                distance = 3;
+            }
+
+            distanceSlider.value = distance;
+            calculateFare(true);
+        }
+
+        document.getElementById('pickup').addEventListener('change', calculateSmartDistance);
+        document.getElementById('drop').addEventListener('change', calculateSmartDistance);
+
+        calculateFare(false); // initial calculations
+
+        // 7. Open Google Maps Directions in new tab
+        function openGoogleMaps() {
+            const from = document.getElementById('pickup').value.trim();
+            const to = document.getElementById('drop').value.trim();
+
+            if (!from || !to) {
+                alert("Please enter both Pickup and Drop locations to map route.");
+                return;
+            }
+
+            const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(to)}`;
+            window.open(url, "_blank");
+        }
+
+        function findAhmedabadRoute() {
+            openGoogleMaps();
+        }
+
+        // 8. Booking Functions via WhatsApp Redirect
+        const companyPhone = "919373426766";
+
+        function bookVehicle(vehicleName) {
+            const message = `Hello Tej Yatri, I want to book the "${vehicleName}" for a trip. Please share availability and rate details.`;
+            const url = `https://wa.me/${companyPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        function bookWithEstimate() {
+            const from = document.getElementById('pickup').value.trim();
+            const to = document.getElementById('drop').value.trim();
+            const distance = distanceSlider.value;
+            const fleetKey = vehicleSelect.value;
+            const fleet = fleetRates[fleetKey];
+
+            if (!from || !to) {
+                alert("Please fill in the pickup and drop locations to book with estimate.");
+                return;
+            }
+
+            const message = `Hello Tej Yatri, I'd like to book a ride:\n\n` + 
+                            `📍 Pickup: ${from}\n` +
+                            `📍 Drop: ${to}\n` +
+                            `🚗 Vehicle: ${fleet.name}\n` +
+                            `📏 Estimated Distance: ${distance} km\n` +
+                            `💰 Estimated Fare: ₹${currentEstimatedFare}\n\n` +
+                            `Please confirm availability and finalize my booking. Thanks!`;
+
+            const url = `https://wa.me/${companyPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        function bookSmartRouteWhatsApp() {
+            const pickup = document.getElementById('pickup').value.trim();
+            const drop = document.getElementById('drop').value.trim();
+            const distance = distanceSlider.value;
+            const fleetKey = vehicleSelect.value;
+            const fleet = fleetRates[fleetKey];
+            const estTime = Math.round(distance * 2.2 + 6);
+
+            if (!pickup || !drop) {
+                alert("Please select pickup and drop locations to book your route.");
+                return;
+            }
+
+            const message = `Hello Tej Yatri, I want to book a cab ride in Ahmedabad:\n\n` +
+                            `📍 Pickup: ${pickup}\n` +
+                            `📍 Drop: ${drop}\n` +
+                            `🚗 Vehicle: ${fleet.name}\n` +
+                            `📏 Est. Distance: ${distance} km\n` +
+                            `⏱ Est. Travel Time: ${estTime} mins\n` +
+                            `💰 Est. Fare: ₹${currentEstimatedFare}\n\n` +
+                            `Please confirm availability and booking. Thanks!`;
+
+            const url = `https://wa.me/${companyPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        function bookReligiousTrip(placeName) {
+            const message = `Hello Tej Yatri, I'm interested in booking the sacred yatra tour package to "${placeName}". Please share pricing, duration, and itinerary.`;
+            const url = `https://wa.me/${companyPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        function bookService(serviceName) {
+            const message = `Hello Tej Yatri, I want to book the "${serviceName}" service. Please share availability and pricing details.`;
+            const url = `https://wa.me/${companyPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+    </script>
+</body>
+</html>

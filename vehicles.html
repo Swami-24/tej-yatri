@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tej Yatri - Our Premium Fleet</title>
+    <meta name="description" content="Explore the elite fleet of Tej Yatri. Swift Dzire, SUV, Dzire Tour, and Tempo Traveller models available for comfortable and premium travel.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .specs-list {
+            margin: 15px 0 25px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 15px;
+        }
+        .specs-list li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .specs-list li span {
+            color: var(--gold-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Luxury Spinner Loading Screen -->
+    <div class="loader-wrapper" id="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Background Glow Elements & Particles -->
+    <div class="bg-glow-container">
+        <div class="bg-radial-glow"></div>
+        <div class="bg-radial-glow-2"></div>
+        <canvas id="particle-canvas"></canvas>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                🚖 <span>TEJ YATRI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#vehicles">Vehicles</a></li>
+                <li><a href="index.html#route-planner">Route Planner</a></li>
+                <li><a href="index.html#religious">Sacred Tours</a></li>
+            </ul>
+            <button class="nav-btn" onclick="location.href='index.html#route-planner'">Book Ride</button>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <ul>
+            <li><a href="index.html#services" onclick="closeMobileMenu()">Services</a></li>
+            <li><a href="index.html#vehicles" onclick="closeMobileMenu()">Vehicles</a></li>
+            <li><a href="index.html#route-planner" onclick="closeMobileMenu()">Route Planner</a></li>
+            <li><a href="index.html#religious" onclick="closeMobileMenu()">Sacred Tours</a></li>
+        </ul>
+        <button class="nav-btn" style="width: 100%;" onclick="closeMobileMenu(); location.href='index.html#route-planner'">Book Ride</button>
+    </div>
+
+    <!-- Main Content -->
+    <main style="padding-top: 120px;">
+        <section class="reveal active">
+            <div class="section-header">
+                <span class="section-subtitle">Elite Transport</span>
+                <h2 class="section-title">Explore Our Fleet</h2>
+            </div>
+            
+            <div class="vehicle-grid">
+                <!-- Swift Dzire (Premium Highlighted) -->
+                <div class="glass-card vehicle-card premium-pick">
+                    <div>
+                        <div class="vehicle-img-wrapper">
+                            <img src="assets/dzire.png" alt="Swift Dzire" class="vehicle-img">
+                        </div>
+                        <h3 class="vehicle-name">Swift Dzire</h3>
+                        <p class="vehicle-capacity">👤 4 Passengers | 💼 2 Bags</p>
+                        <ul class="specs-list">
+                            <li><span>✓</span> Premium air-conditioned comfort</li>
+                            <li><span>✓</span> Dual airbags & top safety rating</li>
+                            <li><span>✓</span> Ideal for executive or corporate city travel</li>
+                            <li><span>✓</span> Experienced, courteous chauffeur</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="vehicle-pricing">₹14 <span>/ km</span></div>
+                        <button class="btn-premium gold" style="width:100%; justify-content:center;" onclick="bookVehicle('Swift Dzire')">Book Premium Sedan</button>
+                    </div>
+                </div>
+
+                <!-- Dzire Tour -->
+                <div class="glass-card vehicle-card">
+                    <div>
+                        <div class="vehicle-img-wrapper">
+                            <img src="assets/dzire.png" alt="Dzire Tour" class="vehicle-img" style="filter: grayscale(0.3) drop-shadow(0 10px 15px rgba(0,0,0,0.6));">
+                        </div>
+                        <h3 class="vehicle-name">Dzire Tour</h3>
+                        <p class="vehicle-capacity">👤 4 Passengers | 💼 2 Bags</p>
+                        <ul class="specs-list">
+                            <li><span>✓</span> Budget-friendly economy ride</li>
+                            <li><span>✓</span> Standard air-conditioning</li>
+                            <li><span>✓</span> Perfect for local running & daily commutes</li>
+                            <li><span>✓</span> Professional, verified route drivers</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="vehicle-pricing">₹12 <span>/ km</span></div>
+                        <button class="btn-premium glass" style="width:100%; justify-content:center;" onclick="bookVehicle('Dzire Tour')">Book Economy Sedan</button>
+                    </div>
+                </div>
+
+                <!-- SUV -->
+                <div class="glass-card vehicle-card">
+                    <div>
+                        <div class="vehicle-img-wrapper">
+                            <img src="assets/suv.png" alt="Premium SUV" class="vehicle-img">
+                        </div>
+                        <h3 class="vehicle-name">Premium SUV</h3>
+                        <p class="vehicle-capacity">👤 6–8 Passengers | 💼 4 Bags</p>
+                        <ul class="specs-list">
+                            <li><span>✓</span> Spacious seating for larger families</li>
+                            <li><span>✓</span> Enhanced luggage storage capacity</li>
+                            <li><span>✓</span> Great suspension for long outstation trips</li>
+                            <li><span>✓</span> High ground clearance, safe for all terrains</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="vehicle-pricing">₹18 <span>/ km</span></div>
+                        <button class="btn-premium glass" style="width:100%; justify-content:center;" onclick="bookVehicle('SUV (6-8 Seater)')">Book Luxury SUV</button>
+                    </div>
+                </div>
+
+                <!-- Tempo Traveller -->
+                <div class="glass-card vehicle-card">
+                    <div>
+                        <div class="vehicle-img-wrapper">
+                            <img src="assets/traveller.png" alt="Tempo Traveller" class="vehicle-img">
+                        </div>
+                        <h3 class="vehicle-name">Tempo Traveller</h3>
+                        <p class="vehicle-capacity">👤 9–21 Passengers | 💼 10 Bags</p>
+                        <ul class="specs-list">
+                            <li><span>✓</span> Perfect for group trips & holy pilgrimages</li>
+                            <li><span>✓</span> Customizable seating plans (pushback seats)</li>
+                            <li><span>✓</span> High-fidelity audio system & LED screens</li>
+                            <li><span>✓</span> Heavy luggage rack & huge boot space</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="vehicle-pricing">₹26 <span>/ km</span></div>
+                        <button class="btn-premium glass" style="width:100%; justify-content:center;" onclick="bookVehicle('Tempo Traveller (9-21 Seater)')">Book Group Coach</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="margin-top: 0;">🚖 <span>TEJ YATRI</span></a>
+                <p class="footer-desc">Providing premium dark-luxury cab and traveler bookings. Safar Jo Roshan Kare... Dedicated to reliability, safety, and a world-class passenger experience.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-links-title">Booking Links</div>
+                <ul>
+                    <li><a href="index.html#services">Our Services</a></li>
+                    <li><a href="index.html#vehicles">Elite Fleet</a></li>
+                    <li><a href="index.html#route-planner">Route & Fares</a></li>
+                    <li><a href="index.html#religious">Religious Packages</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <div class="footer-links-title">Connect with Us</div>
+                <ul>
+                    <li><a href="tel:9373426766">📞 Call: +91 93734 26766</a></li>
+                    <li><a href="https://wa.me/919373426766" target="_blank">💬 WhatsApp Direct</a></li>
+                    <li><p style="font-size: 14px; color: var(--text-secondary);">📍 Ahmedabad, Gujarat, India</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Tej Yatri Solutions. All rights reserved. Premium ride experiences.
+        </div>
+    </footer>
+
+    <!-- Desktop Sticky Floating Action Buttons -->
+    <div class="sticky-actions">
+        <a href="https://wa.me/919373426766?text=Hello%20Tej%20Yatri%2C%20I%20want%20to%20book%20a%20cab." target="_blank" class="floating-btn whatsapp" aria-label="Book on WhatsApp">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.338 4.966L2 22l5.222-1.37a9.952 9.952 0 0 0 4.787 1.22c5.507 0 9.99-4.479 9.99-9.986 0-2.67-1.037-5.178-2.923-7.065C17.19 3.012 14.685 2 12.012 2zm0 1.666c2.227 0 4.322.868 5.9 2.446a8.318 8.318 0 0 1 2.443 5.89c-.002 4.578-3.725 8.3-8.31 8.3-1.554 0-3.053-.435-4.35-1.258l-.312-.185-3.238.85.864-3.15-.203-.324a8.29 8.29 0 0 1-1.27-4.233c.002-4.577 3.728-8.3 8.315-8.3zm4.832 10.99c-.265-.133-1.57-.775-1.812-.863-.243-.088-.42-.132-.596.133-.176.265-.683.862-.838 1.04-.155.176-.31.198-.575.066a7.24 7.24 0 0 1-2.133-1.316 7.994 7.994 0 0 1-1.476-1.838c-.155-.265-.017-.408.116-.54.12-.12.265-.31.398-.464.133-.155.177-.265.265-.442.088-.177.044-.33-.022-.464-.066-.133-.596-1.436-.816-1.966-.215-.518-.432-.448-.597-.456-.154-.008-.33-.01-.508-.01a.98.98 0 0 0-.707.33c-.243.266-.928.907-.928 2.21 0 1.303.95 2.564 1.082 2.74 1.15 1.523 2.56 2.378 4.237 3.03.693.27 1.297.433 1.748.577.69.219 1.32.19 1.817.115.553-.083 1.57-.64 1.79-1.26.22-.617.22-1.147.155-1.258-.066-.11-.243-.176-.508-.31z"/>
+            </svg>
+        </a>
+        <a href="tel:9373426766" class="floating-btn phone" aria-label="Call Now">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Mobile Sticky Bottom Action Bar -->
+    <div class="mobile-bottom-bar">
+        <div class="mobile-bottom-bar-grid">
+            <a href="tel:9373426766" class="mobile-bottom-bar-btn phone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Call Now
+            </a>
+            <a href="https://wa.me/919373426766?text=Hello%20Tej%20Yatri%2C%20I%20want%20to%20book%20a%20cab." target="_blank" class="mobile-bottom-bar-btn whatsapp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.338 4.966L2 22l5.222-1.37a9.952 9.952 0 0 0 4.787 1.22c5.507 0 9.99-4.479 9.99-9.986 0-2.67-1.037-5.178-2.923-7.065C17.19 3.012 14.685 2 12.012 2zm0 1.666c2.227 0 4.322.868 5.9 2.446a8.318 8.318 0 0 1 2.443 5.89c-.002 4.578-3.725 8.3-8.31 8.3-1.554 0-3.053-.435-4.35-1.258l-.312-.185-3.238.85.864-3.15-.203-.324a8.29 8.29 0 0 1-1.27-4.233c.002-4.577 3.728-8.3 8.315-8.3zm4.832 10.99c-.265-.133-1.57-.775-1.812-.863-.243-.088-.42-.132-.596.133-.176.265-.683.862-.838 1.04-.155.176-.31.198-.575.066a7.24 7.24 0 0 1-2.133-1.316 7.994 7.994 0 0 1-1.476-1.838c-.155-.265-.017-.408.116-.54.12-.12.265-.31.398-.464.133-.155.177-.265.265-.442.088-.177.044-.33-.022-.464-.066-.133-.596-1.436-.816-1.966-.215-.518-.432-.448-.597-.456-.154-.008-.33-.01-.508-.01a.98.98 0 0 0-.707.33c-.243.266-.928.907-.928 2.21 0 1.303.95 2.564 1.082 2.74 1.15 1.523 2.56 2.378 4.237 3.03.693.27 1.297.433 1.748.577.69.219 1.32.19 1.817.115.553-.083 1.57-.64 1.79-1.26.22-.617.22-1.147.155-1.258-.066-.11-.243-.176-.508-.31z"/>
+                </svg>
+                Book WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Loader Fading Out
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader-wrapper');
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+            }, 300);
+        });
+
+        // Interactive Canvas Particles Background
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height + canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.8 + 0.2);
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < -10) {
+                    this.y = canvas.height + 10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(229, 169, 60, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            const particleCount = Math.min(Math.floor(window.innerWidth / 15), 100);
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+        window.addEventListener('resize', initParticles);
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Navigation Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Navigation Control
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            mobileDrawer.classList.toggle('active');
+        });
+
+        function closeMobileMenu() {
+            menuToggle.classList.remove('active');
+            mobileDrawer.classList.remove('active');
+        }
+
+        // Booking Function via WhatsApp Redirect
+        const companyPhone = "919373426766";
+        function bookVehicle(vehicleName) {
+            const message = `Hello Tej Yatri, I want to book the "${vehicleName}" from your Fleet page. Please share availability and rates.`;
+            const url = `https://wa.me/${companyPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+    </script>
+</body>
+</html>
